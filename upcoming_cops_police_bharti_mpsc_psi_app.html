@@ -1,0 +1,1808 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>UPCOMING COPS — Police Bharti • MPSC PSI Preparation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-navy: #0B1D3A;
+      --card-navy: #13294B;
+      --card-navy-2: #19355F;
+      --accent-pink: #F43F7E;
+      --accent-pink-2: #EC4899;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #071429;
+      color: var(--text-main);
+      font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: linear-gradient(180deg, #0D2347 0%, #0B1D3A 32%, #08162E 100%);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.55);
+    }
+
+    .pink-btn {
+      background: linear-gradient(135deg, #F43F7E 0%, #EC4899 100%);
+      box-shadow: 0 6px 18px rgba(244, 63, 126, 0.28);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .pink-btn:active {
+      transform: scale(0.97);
+      filter: brightness(0.95);
+    }
+
+    .blue-btn {
+      background: linear-gradient(135deg, #1E4074 0%, #16325C 100%);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+      transition: transform 0.12s ease;
+    }
+
+    .blue-btn:active {
+      transform: scale(0.97);
+    }
+
+    .navy-card {
+      background: #13294B;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in {
+      animation: fadeInUp 0.22s ease-out;
+    }
+
+    @keyframes pulseWarning {
+      0%, 100% { background-color: rgba(239, 68, 68, 0.2); }
+      50% { background-color: rgba(239, 68, 68, 0.45); }
+    }
+    .timer-warning {
+      animation: pulseWarning 1s infinite;
+      border-color: #EF4444 !important;
+      color: #FCA5A5 !important;
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Toast / Message Container -->
+    <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden max-w-[90vw] w-auto px-4 py-2.5 rounded-xl bg-slate-900/95 border border-pink-500/40 text-sm text-white shadow-2xl text-center"></div>
+
+    <!-- Custom Modal Container (No alert/confirm) -->
+    <div id="modal-overlay" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="navy-card rounded-2xl p-5 w-full max-w-sm shadow-2xl fade-in">
+        <h3 id="modal-title" class="text-lg font-bold text-white mb-2">सूचना</h3>
+        <p id="modal-message" class="text-sm text-slate-300 mb-5 leading-relaxed"></p>
+        <div id="modal-actions" class="flex gap-3 justify-end"></div>
+      </div>
+    </div>
+
+    <!-- Dynamic Main Content -->
+    <main id="screen-root" class="flex-1 flex flex-col"></main>
+
+    <!-- Bottom Navigation (Shown on Home/Papers/Progress) -->
+    <nav id="bottom-nav" class="hidden sticky bottom-0 z-30 bg-[#0D2140]/95 backdrop-blur-md border-t border-slate-700/60 px-2 py-2">
+      <div class="grid grid-cols-3 gap-1">
+        <button data-nav="home" class="nav-btn flex flex-col items-center justify-center py-2 px-2 rounded-xl text-xs font-semibold transition">
+          <svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V21a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-10.5z"/></svg>
+          होम
+        </button>
+        <button data-nav="papers" class="nav-btn flex flex-col items-center justify-center py-2 px-2 rounded-xl text-xs font-semibold transition">
+          <svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          पेपर
+        </button>
+        <button data-nav="progress" class="nav-btn flex flex-col items-center justify-center py-2 px-2 rounded-xl text-xs font-semibold transition">
+          <svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 3v18m6-12v12M5 13v8"/></svg>
+          प्रगती
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    /**
+     * UPCOMING COPS — Rich Marathi Exam Preparation Database
+     * Contains 5 core subjects (मराठी, राज्यव्यवस्था, गणित, बुद्धिमत्ता, सामान्य ज्ञान),
+     * Notes (key_points), Question Bank (prashnasanch with A/B/C/D option-wise explanations),
+     * Topic Tests, and Full Test Papers with timing & negative marking profiles.
+     */
+    const APP_DATA = {
+      app: "UPCOMING COPS",
+      subtitle: "Police Bharti • MPSC PSI Preparation",
+      version: "2.0.0",
+      subjects: [
+        {
+          id: "marathi",
+          title: "मराठी",
+          icon: "अ",
+          description: "शब्दसिद्धी, प्रयोग, समास, संधी व विभक्ती",
+          topics: [
+            {
+              id: "mr-shabdasiddhi",
+              title: "शब्दसिद्धी व कृदंते",
+              notes: {
+                title: "धातूसाधित (कृदंत) vs नामसाधित (तद्धित)",
+                key_points: [
+                  "क्रियापदाच्या मूळ रूपाला (धातूला) प्रत्यय लागून बनलेला शब्द म्हणजे 'धातूसाधित' (कृदंत).",
+                  "नामापासून, सर्वनामापासून किंवा विशेषणापासून प्रत्यय लागून बनलेला शब्द म्हणजे 'नामसाधित / तद्धित'.",
+                  "ओळखण्याची युक्ती: शब्दाच्या मुळाशी क्रिया असेल तर कृदंत (उदा. वाच् + णारा = वाचणारा, खेळ् + णारा = खेळणारा).",
+                  "मूळ शब्द नाम असेल तर तद्धित (उदा. घर + उती = घरगुती, शहर + वासी = शहरवासी)."
+                ]
+              },
+              questions: [
+                {
+                  id: "mr-001",
+                  exam_tags: ["पोलीस भरती", "MPSC PSI"],
+                  difficulty: "medium",
+                  question: "खालीलपैकी कोणता शब्द 'धातूसाधित' (कृदंत) आहे?",
+                  options: [
+                    { key: "A", text: "घरगुती" },
+                    { key: "B", text: "वाचणारा" },
+                    { key: "C", text: "शहरवासी" },
+                    { key: "D", text: "सकाळचा" }
+                  ],
+                  correct_option: "B",
+                  explanation: {
+                    summary: "'वाचणारा' हा 'वाच्' या धातूपासून 'णारा' प्रत्यय लागून तयार झालेला धातूसाधित शब्द (कृदंत) आहे.",
+                    option_wise: {
+                      A: "चूक — 'घर' या नामापासून तयार झालेला नामसाधित (तद्धित) शब्द आहे.",
+                      B: "बरोबर — 'वाच्' या धातूला 'णारा' प्रत्यय लागून धातूसाधित विशेषण (कृदंत) बनले आहे.",
+                      C: "चूक — 'शहर' या नामापासून साधित शब्द आहे.",
+                      D: "चूक — 'सकाळ' या नामापासून संबंधदर्शक शब्द आहे."
+                    }
+                  }
+                },
+                {
+                  id: "mr-002",
+                  exam_tags: ["पोलीस भरती"],
+                  difficulty: "easy",
+                  question: "'खेळणारा मुलगा' या वाक्यातील 'खेळणारा' हा शब्द व्याकरणदृष्ट्या कोणता आहे?",
+                  options: [
+                    { key: "A", text: "नामसाधित विशेषण" },
+                    { key: "B", text: "धातूसाधित विशेषण (कृदंत)" },
+                    { key: "C", text: "अव्ययसाधित शब्द" },
+                    { key: "D", text: "सर्वनाम" }
+                  ],
+                  correct_option: "B",
+                  explanation: {
+                    summary: "'खेळ्' या धातूला 'णारा' प्रत्यय लागून 'खेळणारा' हे धातूसाधित विशेषण तयार झाले आहे.",
+                    option_wise: {
+                      A: "चूक — मूळ शब्द नाम नसून 'खेळ्' हा धातू आहे.",
+                      B: "बरोबर — धातूपासून साधित विशेषण असल्याने कृदंत आहे.",
+                      C: "चूक — हा शब्द अव्ययापासून बनलेला नाही.",
+                      D: "चूक — हा नामाची माहिती देणारा विशेषण प्रकार आहे."
+                    }
+                  }
+                }
+              ],
+              test_duration_seconds: 120
+            },
+            {
+              id: "mr-prayog",
+              title: "प्रयोग ओळखा",
+              notes: {
+                title: "कर्तरी, कर्मणी व भावे प्रयोग",
+                key_points: [
+                  "कर्तरी प्रयोग: क्रियापद कर्त्याच्या लिंग-वचन-पुरुषाप्रमाणे बदलते (कर्ता प्रथमेत / प्रत्ययरहित).",
+                  "कर्मणी प्रयोग: क्रियापद कर्माच्या लिंग-वचनाप्रमाणे बदलते (कर्ता प्रत्यययुक्त, कर्म प्रथमेत).",
+                  "भावे प्रयोग: कर्ता व कर्म दोन्ही प्रत्यययुक्त असतात आणि क्रियापद तृतीय पुरुषी, नपुंसकलिंगी, एकवचनी राहते."
+                ]
+              },
+              questions: [
+                {
+                  id: "mr-003",
+                  exam_tags: ["पोलीस भरती", "MPSC PSI"],
+                  difficulty: "medium",
+                  question: "'रामाने आंबा खाल्ला.' या वाक्याचा प्रयोग कोणता?",
+                  options: [
+                    { key: "A", text: "कर्तरी प्रयोग" },
+                    { key: "B", text: "कर्मणी प्रयोग" },
+                    { key: "C", text: "भावे प्रयोग" },
+                    { key: "D", text: "अकर्मक कर्तरी" }
+                  ],
+                  correct_option: "B",
+                  explanation: {
+                    summary: "कर्ता 'रामाने' (प्रत्यययुक्त) आणि कर्म 'आंबा' (विभक्तीप्रत्ययरहित) असून क्रियापद 'खाल्ला' कर्माप्रमाणे बदलते; म्हणून कर्मणी प्रयोग.",
+                    option_wise: {
+                      A: "चूक — येथे क्रियापद कर्त्याप्रमाणे बदलत नाही.",
+                      B: "बरोबर — 'आंबा' ऐवजी 'चिंच' घेतल्यास 'खाल्ली' होते, म्हणजे क्रियापद कर्माप्रमाणे बदलते.",
+                      C: "चूक — भावे प्रयोगात कर्ता व कर्म दोन्हीला प्रत्यय असतात.",
+                      D: "चूक — या वाक्यात 'आंबा' हे कर्म उपस्थित आहे."
+                    }
+                  }
+                }
+              ],
+              test_duration_seconds: 90
+            },
+            {
+              id: "mr-samas",
+              title: "समास व संधी",
+              notes: {
+                title: "समासाचे मुख्य ४ प्रकार व संधी नियम",
+                key_points: [
+                  "अव्ययीभाव समास: पहिले पद प्रधान (उदा. यथाशक्ती, दररोज, गावोगाव).",
+                  "तत्पुरुष समास: दुसरे पद प्रधान (उदा. राजवाडा, महादेव).",
+                  "द्वंद्व समास: दोन्ही पदे प्रधान (उदा. आईवडील, खरेखोटे).",
+                  "बहुव्रीहि समास: दोन्ही पदे गौण, तिसऱ्याचाच बोध होतो (उदा. नीलकंठ, लंबोदर)."
+                ]
+              },
+              questions: [
+                {
+                  id: "mr-004",
+                  exam_tags: ["पोलीस भरती", "MPSC PSI"],
+                  difficulty: "easy",
+                  question: "'यथाशक्ती' या शब्दाचा समास कोणता?",
+                  options: [
+                    { key: "A", text: "तत्पुरुष" },
+                    { key: "B", text: "द्वंद्व" },
+                    { key: "C", text: "अव्ययीभाव" },
+                    { key: "D", text: "बहुव्रीहि" }
+                  ],
+                  correct_option: "C",
+                  explanation: {
+                    summary: "विग्रह: 'शक्तीप्रमाणे'. पहिले पद 'यथा' (अव्यय) प्रधान असल्याने अव्ययीभाव समास आहे.",
+                    option_wise: {
+                      A: "चूक — यात दुसरे पद प्रधान नसते.",
+                      B: "चूक — दोन्ही पदे समान महत्त्वाची नाहीत.",
+                      C: "बरोबर — 'यथा' उपसर्ग/अव्ययामुळे हा अव्ययीभाव समास आहे.",
+                      D: "चूक — यातून तिसऱ्याच पदाचा बोध होत नाही."
+                    }
+                  }
+                },
+                {
+                  id: "mr-005",
+                  exam_tags: ["पोलीस भरती"],
+                  difficulty: "medium",
+                  question: "'सूर्य + अस्त = सूर्यास्त' हा कोणत्या संधीचा प्रकार आहे?",
+                  options: [
+                    { key: "A", text: "स्वरसंधी" },
+                    { key: "B", text: "व्यंजनसंधी" },
+                    { key: "C", text: "विसर्गसंधी" },
+                    { key: "D", text: "पूर्वरूप संधी" }
+                  ],
+                  correct_option: "A",
+                  explanation: {
+                    summary: "'अ + अ = आ' असे दोन स्वर एकत्र आल्यामुळे ही दीर्घ स्वरसंधी आहे.",
+                    option_wise: {
+                      A: "बरोबर — दोन सजातीय स्वर (अ + अ = आ) एकत्र आले आहेत.",
+                      B: "चूक — येथे व्यंजनाशी स्वर/व्यंजन जुळलेले नाही.",
+                      C: "चूक — मूळ शब्दांत विसर्ग (:) नाही.",
+                      D: "चूक — मराठी विशेष संधीत पहिला स्वर कायम राहतो, येथे 'आ' झाला आहे."
+                    }
+                  }
+                }
+              ],
+              test_duration_seconds: 120
+            }
+          ]
+        },
+        {
+          id: "polity",
+          title: "राज्यव्यवस्था",
+          icon: "⚖️",
+          description: "कटक मंडळ, पंचायत राज व मूलभूत हक्क",
+          topics: [
+            {
+              id: "pol-local",
+              title: "स्थानिक स्वराज्य संस्था",
+              notes: {
+                title: "कटक मंडळ व पंचायत राज व्यवस्था",
+                key_points: [
+                  "कटक मंडळ (Cantonment Board) हे लष्करी छावणी परिसरातील नागरी प्रशासनासाठी असते आणि ते संरक्षण मंत्रालयाच्या अखत्यारीत येते.",
+                  "महाराष्ट्रात त्रिस्तरीय पंचायत राज (ग्रामपंचायत, पंचायत समिती, जिल्हा परिषद) १ मे १९६२ पासून लागू झाले.",
+                  "जिल्हा परिषदेचा प्रशासकीय प्रमुख मुख्य कार्यकारी अधिकारी (CEO) असतो."
+                ]
+              },
+              questions: [
+                {
+                  id: "pol-001",
+                  exam_tags: ["पोलीस भरती", "MPSC PSI"],
+                  difficulty: "medium",
+                  question: "कटक मंडळ (Cantonment Board) कोणत्या मंत्रालयाच्या अखत्यारीत येते?",
+                  options: [
+                    { key: "A", text: "गृह मंत्रालय" },
+                    { key: "B", text: "संरक्षण मंत्रालय" },
+                    { key: "C", text: "ग्रामविकास मंत्रालय" },
+                    { key: "D", text: "नगरविकास मंत्रालय" }
+                  ],
+                  correct_option: "B",
+                  explanation: {
+                    summary: "भारतातील कटक मंडळे (छावणी परिषदा) संरक्षण मंत्रालयाच्या नियंत्रणाखाली कार्य करतात.",
+                    option_wise: {
+                      A: "चूक — अंतर्गत सुरक्षा व पोलिसांशी संबंधित असले तरी कटक मंडळ गृह मंत्रालयाखाली येत नाही.",
+                      B: "बरोबर — कटक मंडळांचे थेट प्रशासन संरक्षण मंत्रालयाकडे असते.",
+                      C: "चूक — हे मंत्रालय जिल्हा परिषद व ग्रामपंचायतीशी संबंधित आहे.",
+                      D: "चूक — नगरपरिषदा व महानगरपालिका नगरविकास मंत्रालयाखाली येतात."
+                    }
+                  }
+                },
+                {
+                  id: "pol-002",
+                  exam_tags: ["पोलीस भरती"],
+                  difficulty: "easy",
+                  question: "महाराष्ट्रात त्रिस्तरीय पंचायत राज व्यवस्था कोणत्या समितीच्या शिफारशीनुसार स्वीकारली गेली?",
+                  options: [
+                    { key: "A", text: "बलवंतराय मेहता समिती" },
+                    { key: "B", text: "वसंतराव नाईक समिती" },
+                    { key: "C", text: "अशोक मेहता समिती" },
+                    { key: "D", text: "सरकारिया आयोग" }
+                  ],
+                  correct_option: "B",
+                  explanation: {
+                    summary: "महाराष्ट्र सरकारने नेमलेल्या वसंतराव नाईक समितीच्या (१९६०) शिफारशींनुसार १ मे १९६२ पासून पंचायत राज लागू केले.",
+                    option_wise: {
+                      A: "चूक — ही केंद्र सरकारची राष्ट्रीय पातळीवरील समिती होती.",
+                      B: "बरोबर — महाराष्ट्रात जिल्हा परिषद अधिक सक्षम करण्याची शिफारस वसंतराव नाईक समितीने केली.",
+                      C: "चूक — यांनी द्विस्तरीय पंचायत राज सुचवले होते.",
+                      D: "चूक — सरकारिया आयोग केंद्र-राज्य संबंधांसाठी होता."
+                    }
+                  }
+                }
+              ],
+              test_duration_seconds: 120
+            },
+            {
+              id: "pol-rights",
+              title: "मूलभूत हक्क",
+              notes: {
+                title: "भारतीय राज्यघटना — भाग ३ (कलम १२ ते ३५)",
+                key_points: [
+                  "सध्या भारतीय नागरिकांना ६ मूलभूत हक्क आहेत.",
+                  "कलम ३२ — घटनात्मक उपायांचा हक्क (डॉ. बाबासाहेब आंबेडकरांनी याला 'घटनेचा आत्मा' म्हटले).",
+                  "कलम १७ — अस्पृश्यता निवारण, कलम २१ — जीवित व व्यक्तिगत स्वातंत्र्याचा हक्क."
+                ]
+              },
+              questions: [
+                {
+                  id: "pol-003",
+                  exam_tags: ["पोलीस भरती", "MPSC PSI"],
+                  difficulty: "easy",
+                  question: "डॉ. बाबासाहेब आंबेडकरांनी कोणत्या कलमाला 'भारतीय राज्यघटनेचा आत्मा' म्हटले आहे?",
+                  options: [
+                    { key: "A", text: "कलम १४" },
+                    { key: "B", text: "कलम २१" },
+                    { key: "C", text: "कलम ३२" },
+                    { key: "D", text: "कलम ४०" }
+                  ],
+                  correct_option: "C",
+                  explanation: {
+                    summary: "कलम ३२ (घटनात्मक उपायांचा हक्क) मुळे मूलभूत हक्कांचे रक्षण थेट सर्वोच्च न्यायालयात करता येते.",
+                    option_wise: {
+                      A: "चूक — कलम १४ कायद्यापुढे समानतेशी संबंधित आहे.",
+                      B: "चूक — कलम २१ जीवित व व्यक्तिगत स्वातंत्र्याचे रक्षण करते.",
+                      C: "बरोबर — कलम ३२ ला 'घटनेचा आत्मा व हृदय' मानले जाते.",
+                      D: "चूक — कलम ४० ग्रामपंचायत स्थापनेशी संबंधित मार्गदर्शक तत्त्व आहे."
+                    }
+                  }
+                }
+              ],
+              test_duration_seconds: 60
+            }
+          ]
+        },
+        {
+          id: "math",
+          title: "गणित",
+          icon: "÷",
+          description: "टक्केवारी, नफा-तोटा, काळ-काम-वेग",
+          topics: [
+            {
+              id: "math-percent",
+              title: "टक्केवारी व नफा-तोटा",
+              notes: {
+                title: "महत्त्वाची सूत्रे",
+                key_points: [
+                  "नफा (%) = (नफा / खरेदी किंमत) × १००",
+                  "तोटा (%) = (तोटा / खरेदी किंमत) × १००",
+                  "काळ-काम-वेग: अंतर = वेग × वेळ | १ किमी/तास = ५/१८ मी/से."
+                ]
+              },
+              questions: [
+                {
+                  id: "math-001",
+                  exam_tags: ["पोलीस भरती", "MPSC PSI"],
+                  difficulty: "easy",
+                  question: "एका वस्तूची खरेदी किंमत ₹५०० असून ती ₹६०० ला विकली, तर शेकडा नफा किती?",
+                  options: [
+                    { key: "A", text: "१५%" },
+                    { key: "B", text: "२०%" },
+                    { key: "C", text: "२५%" },
+                    { key: "D", text: "१०%" }
+                  ],
+                  correct_option: "B",
+                  explanation: {
+                    summary: "नफा = ६०० - ५०० = ₹१००. शेकडा नफा = (१०० / ५००) × १०० = २०%.",
+                    option_wise: {
+                      A: "चूक — ५०० चे १५% म्हणजे ₹७५ नफा होईल.",
+                      B: "बरोबर — (१०० / ५००) × १०० = २०%.",
+                      C: "चूक — ५०० चे २५% म्हणजे ₹१२५ नफा होईल.",
+                      D: "चूक — ५०० चे १०% म्हणजे ₹५० नफा होईल."
+                    }
+                  }
+                },
+                {
+                  id: "math-002",
+                  exam_tags: ["पोलीस भरती"],
+                  difficulty: "medium",
+                  question: "एका गाडीचा वेग ७२ किमी/तास आहे, तर तिचा वेग मीटर/सेकंद मध्ये किती असेल?",
+                  options: [
+                    { key: "A", text: "१५ मी/से" },
+                    { key: "B", text: "२० मी/से" },
+                    { key: "C", text: "२५ मी/से" },
+                    { key: "D", text: "३० मी/से" }
+                  ],
+                  correct_option: "B",
+                  explanation: {
+                    summary: "किमी/तास चे मी/से मध्ये रूपांतर करताना ५/१८ ने गुणतात. म्हणून ७२ × (५/१८) = ४ × ५ = २० मी/से.",
+                    option_wise: {
+                      A: "चूक — १५ मी/से म्हणजे ५४ किमी/तास वेग असतो.",
+                      B: "बरोबर — ७२ × ५ ÷ १८ = २० मी/से.",
+                      C: "चूक — २५ मी/से म्हणजे ९० किमी/तास वेग असतो.",
+                      D: "चूक — ३० मी/से म्हणजे १०८ किमी/तास वेग असतो."
+                    }
+                  }
+                },
+                {
+                  id: "math-003",
+                  exam_tags: ["पोलीस भरती", "MPSC PSI"],
+                  difficulty: "medium",
+                  question: "एका संख्येचे २०% म्हणजे ८० असतील, तर ती संख्या कोणती?",
+                  options: [
+                    { key: "A", text: "३२०" },
+                    { key: "B", text: "४००" },
+                    { key: "C", text: "४५०" },
+                    { key: "D", text: "५००" }
+                  ],
+                  correct_option: "B",
+                  explanation: {
+                    summary: "समजा संख्या = x. x × (२०/१००) = ८० ⇒ x = (८० × १००) / २० = ४००.",
+                    option_wise: {
+                      A: "चूक — ३२० चे २०% म्हणजे ६४ होतात.",
+                      B: "बरोबर — ४०० चे २०% = ८०.",
+                      C: "चूक — ४५० चे २०% म्हणजे ९० होतात.",
+                      D: "चूक — ५०० चे २०% म्हणजे १०० होतात."
+                    }
+                  }
+                }
+              ],
+              test_duration_seconds: 180
+            }
+          ]
+        },
+        {
+          id: "reasoning",
+          title: "बुद्धिमत्ता",
+          icon: "🧠",
+          description: "संख्यामालिका, नातेसंबंध, दिशाज्ञान",
+          topics: [
+            {
+              id: "rs-series",
+              title: "संख्यामालिका व दिशाज्ञान",
+              notes: {
+                title: "झटपट सोडवण्याच्या टिप्स",
+                key_points: [
+                  "संख्यामालिकेत प्रथम फरक (अंतर), नंतर वर्ग/घन किंवा गुणाकाराचा नियम तपासा.",
+                  "दिशाज्ञान: नकाशावर नेहमी वर उत्तर (N), खाली दक्षिण (S), उजवीकडे पूर्व (E), डावीकडे पश्चिम (W).",
+                  "नातेसंबंध सोडवताना स्वतःला त्या स्थानावर ठेवून विचार करा."
+                ]
+              },
+              questions: [
+                {
+                  id: "rs-001",
+                  exam_tags: ["पोलीस भरती", "MPSC PSI"],
+                  difficulty: "easy",
+                  question: "पुढील संख्यामालिका पूर्ण करा: २, ६, १२, २०, ?",
+                  options: [
+                    { key: "A", text: "२८" },
+                    { key: "B", text: "३०" },
+                    { key: "C", text: "३२" },
+                    { key: "D", text: "३६" }
+                  ],
+                  correct_option: "B",
+                  explanation: {
+                    summary: "फरक +४, +६, +८ असा वाढत जातो; म्हणून पुढील फरक +१० असेल: २० + १० = ३०.",
+                    option_wise: {
+                      A: "चूक — येथे फरक +८ राहील जो मागीलच आहे.",
+                      B: "बरोबर — २० + १० = ३० (तसेच n² + n सूत्र: ५² + ५ = ३०).",
+                      C: "चूक — फरक +१२ होत नाही.",
+                      D: "चूक — ६ चा वर्ग असला तरी मालिकेतील नियम n² + n आहे."
+                    }
+                  }
+                },
+                {
+                  id: "rs-002",
+                  exam_tags: ["पोलीस भरती"],
+                  difficulty: "medium",
+                  question: "रोहित पूर्वेकडे तोंड करून उभा आहे. तो उजवीकडे ९०° वळला आणि नंतर पुन्हा उजवीकडे ९०° वळला, तर आता त्याचे तोंड कोणत्या दिशेला असेल?",
+                  options: [
+                    { key: "A", text: "उत्तर" },
+                    { key: "B", text: "दक्षिण" },
+                    { key: "C", text: "पश्चिम" },
+                    { key: "D", text: "ईशान्य" }
+                  ],
+                  correct_option: "C",
+                  explanation: {
+                    summary: "पूर्व → (उजवीकडे ९०°) दक्षिण → (पुन्हा उजवीकडे ९०°) पश्चिम.",
+                    option_wise: {
+                      A: "चूक — पूर्वेकडून डावीकडे ९०° वळल्यास उत्तर दिशा येते.",
+                      B: "चूक — फक्त एकदा उजवीकडे वळल्यास दक्षिण दिशा येते.",
+                      C: "बरोबर — दोनदा ९०° म्हणजे १८०° विरुद्ध दिशा (पूर्वेच्या विरुद्ध पश्चिम).",
+                      D: "चूक — ४५° च्या वळणामुळे उपदिशा येते."
+                    }
+                  }
+                }
+              ],
+              test_duration_seconds: 120
+            }
+          ]
+        },
+        {
+          id: "gk",
+          title: "सामान्य ज्ञान",
+          icon: "🌍",
+          description: "महाराष्ट्राचा भूगोल, इतिहास व पोलीस प्रशासन",
+          topics: [
+            {
+              id: "gk-maha",
+              title: "महाराष्ट्र भूगोल व प्रशासन",
+              notes: {
+                title: "परीक्षेसाठी महत्त्वाचे मुद्दे",
+                key_points: [
+                  "महाराष्ट्राची स्थापना १ मे १९६० रोजी झाली.",
+                  "सह्याद्रीतील सर्वात उंच शिखर कळसूबाई (१६४६ मीटर) हे अहिल्यानगर जिल्ह्यात आहे.",
+                  "महाराष्ट्राचे पोलीस महासंचालक (DGP) हे राज्यातील सर्वोच्च पोलीस अधिकारी असतात; मुख्यालय मुंबई येथे आहे."
+                ]
+              },
+              questions: [
+                {
+                  id: "gk-001",
+                  exam_tags: ["पोलीस भरती", "MPSC PSI"],
+                  difficulty: "easy",
+                  question: "महाराष्ट्रातील सर्वात उंच शिखर 'कळसूबाई' कोणत्या जिल्ह्यात आहे?",
+                  options: [
+                    { key: "A", text: "नाशिक" },
+                    { key: "B", text: "अहिल्यानगर (अहमदनगर)" },
+                    { key: "C", text: "पुणे" },
+                    { key: "D", text: "सातारा" }
+                  ],
+                  correct_option: "B",
+                  explanation: {
+                    summary: "कळसूबाई शिखराची उंची १६४६ मीटर असून ते अहिल्यानगर जिल्ह्यातील अकोले तालुक्यात आहे.",
+                    option_wise: {
+                      A: "चूक — नाशिकमध्ये साल्हेर व सप्तशृंगी ही शिखरे आहेत.",
+                      B: "बरोबर — कळसूबाई हे महाराष्ट्रातील सर्वोच्च शिखर अहिल्यानगर जिल्ह्यात आहे.",
+                      C: "चूक — पुण्यात तोरणा व सिंहगड किल्ले/शिखरे आहेत.",
+                      D: "चूक — साताऱ्यात महाबळेश्वर आहे."
+                    }
+                  }
+                },
+                {
+                  id: "gk-002",
+                  exam_tags: ["पोलीस भरती"],
+                  difficulty: "easy",
+                  question: "महाराष्ट्र पोलीस दलाचे ब्रीदवाक्य कोणते आहे?",
+                  options: [
+                    { key: "A", text: "सत्यमेव जयते" },
+                    { key: "B", text: "सद्रक्षणाय खलनिग्रहणाय" },
+                    { key: "C", text: "सेवा परमो धर्मः" },
+                    { key: "D", text: "बहुजन हिताय" }
+                  ],
+                  correct_option: "B",
+                  explanation: {
+                    summary: "'सद्रक्षणाय खलनिग्रहणाय' म्हणजेच 'सज्जनांचे रक्षण आणि दुर्जनांचा नाश'.",
+                    option_wise: {
+                      A: "चूक — हे भारताचे राष्ट्रीय ब्रीदवाक्य आहे.",
+                      B: "बरोबर — हे महाराष्ट्र पोलीस दलाचे अधिकृत ब्रीदवाक्य आहे.",
+                      C: "चूक — हे भारतीय लष्कराचे ब्रीदवाक्य आहे.",
+                      D: "चूक — हे आकाशवाणीचे ब्रीदवाक्य आहे."
+                    }
+                  }
+                }
+              ],
+              test_duration_seconds: 120
+            }
+          ]
+        }
+      ],
+      test_papers: [
+        {
+          id: "paper-pb-01",
+          title: "पोलीस भरती सराव पेपर ०१",
+          subtitle: "सर्व विषय • निगेटिव्ह मार्किंग नाही",
+          badge: "POPULAR",
+          duration_seconds: 480,
+          marks_per_question: 1,
+          negative_marking: 0,
+          question_ids: ["mr-001", "mr-003", "mr-004", "pol-001", "pol-002", "math-001", "math-002", "rs-001", "rs-002", "gk-001", "gk-002"]
+        },
+        {
+          id: "paper-psi-01",
+          title: "MPSC PSI पूर्व सराव पेपर ०१",
+          subtitle: "०.२५ निगेटिव्ह मार्किंग लागू",
+          badge: "PSI",
+          duration_seconds: 420,
+          marks_per_question: 1,
+          negative_marking: 0.25,
+          question_ids: ["mr-001", "mr-003", "mr-005", "pol-001", "pol-003", "math-001", "math-003", "rs-001", "gk-001"]
+        },
+        {
+          id: "paper-mr-01",
+          title: "मराठी व्याकरण सराव पेपर ०१",
+          subtitle: "शब्दसिद्धी, प्रयोग, समास व संधी",
+          badge: "मराठी",
+          duration_seconds: 240,
+          marks_per_question: 1,
+          negative_marking: 0,
+          question_ids: ["mr-001", "mr-002", "mr-003", "mr-004", "mr-005"]
+        }
+      ]
+    };
+
+    // Flatten all questions for fast lookup
+    const ALL_QUESTIONS = {};
+    APP_DATA.subjects.forEach((sub) => {
+      sub.topics.forEach((topic) => {
+        topic.questions.forEach((q) => {
+          ALL_QUESTIONS[q.id] = {
+            ...q,
+            subject_id: sub.id,
+            subject_title: sub.title,
+            topic_id: topic.id,
+            topic_title: topic.title
+          };
+        });
+      });
+    });
+
+    // Storage Keys
+    const STORE_KEYS = {
+      USER: "uc_user_phone",
+      HISTORY: "uc_attempt_history",
+      PRACTICE: "uc_practice_stats"
+    };
+
+    // Global App State
+    const state = {
+      screen: "login", // login | home | papers | progress | subject | test | result
+      activeNav: "home",
+      userPhone: localStorage.getItem(STORE_KEYS.USER) || null,
+      loginStep: "phone", // phone | otp
+      pendingPhone: "",
+      selectedSubjectId: null,
+      selectedTopicId: null,
+      selectedTopicTab: "notes", // notes | practice | test
+      practiceAnswers: {}, // { qId: optionKey }
+      testSession: null, // Active test state
+      timerInterval: null,
+      lastResult: null
+    };
+
+    // Helpers
+    function getHistory() {
+      try {
+        return JSON.parse(localStorage.getItem(STORE_KEYS.HISTORY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveHistory(entry) {
+      const history = getHistory();
+      history.unshift(entry);
+      localStorage.setItem(STORE_KEYS.HISTORY, JSON.stringify(history.slice(0, 50)));
+    }
+
+    function getPracticeStats() {
+      try {
+        return JSON.parse(localStorage.getItem(STORE_KEYS.PRACTICE) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function recordPracticeAnswer(qId, isCorrect) {
+      const stats = getPracticeStats();
+      stats[qId] = isCorrect;
+      localStorage.setItem(STORE_KEYS.PRACTICE, JSON.stringify(stats));
+    }
+
+    function getOverallStats() {
+      const history = getHistory();
+      const practice = getPracticeStats();
+      let totalSolved = 0;
+      let totalCorrect = 0;
+
+      history.forEach((h) => {
+        totalSolved += (h.correct + h.wrong);
+        totalCorrect += h.correct;
+      });
+
+      const practiceKeys = Object.keys(practice);
+      if (practiceKeys.length > 0 && history.length === 0) {
+        totalSolved = practiceKeys.length;
+        totalCorrect = practiceKeys.filter((k) => practice[k]).length;
+      }
+
+      const accuracy = totalSolved > 0 ? Math.round((totalCorrect / totalSolved) * 100) : 0;
+      return { totalSolved, totalCorrect, accuracy, attempts: history.length };
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add("hidden"), 2500);
+    }
+
+    function showModal(title, message, buttons) {
+      document.getElementById("modal-title").textContent = title;
+      document.getElementById("modal-message").textContent = message;
+      const actions = document.getElementById("modal-actions");
+      actions.innerHTML = "";
+      buttons.forEach((b) => {
+        const btn = document.createElement("button");
+        btn.textContent = b.label;
+        btn.className = b.className || "px-4 py-2 rounded-xl text-sm font-semibold";
+        btn.onclick = () => {
+          document.getElementById("modal-overlay").classList.add("hidden");
+          if (b.onClick) b.onClick();
+        };
+        actions.appendChild(btn);
+      });
+      document.getElementById("modal-overlay").classList.remove("hidden");
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function updateBottomNav() {
+      const nav = document.getElementById("bottom-nav");
+      const show = ["home", "papers", "progress"].includes(state.screen);
+      nav.classList.toggle("hidden", !show);
+      if (show) {
+        document.querySelectorAll(".nav-btn").forEach((btn) => {
+          const active = btn.dataset.nav === state.screen;
+          btn.className = `nav-btn flex flex-col items-center justify-center py-2 px-2 rounded-xl text-xs font-semibold transition ${
+            active ? "text-[#F43F7E] bg-pink-500/10" : "text-slate-400 hover:text-slate-200"
+          }`;
+        });
+      }
+    }
+
+    // Navigation Actions
+    function navigate(screen, opts = {}) {
+      stopTimer();
+      state.screen = screen;
+      if (opts.subjectId) {
+        state.selectedSubjectId = opts.subjectId;
+        const sub = APP_DATA.subjects.find((s) => s.id === opts.subjectId);
+        state.selectedTopicId = sub && sub.topics.length ? sub.topics[0].id : null;
+        state.selectedTopicTab = "notes";
+      }
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function startTest({ id, title, questionIds, durationSeconds, negativeMarking = 0, mode = "topic_test" }) {
+      stopTimer();
+      const questions = questionIds.map((qid) => ALL_QUESTIONS[qid]).filter(Boolean);
+      if (!questions.length) {
+        showToast("या टेस्टमध्ये प्रश्न उपलब्ध नाहीत.");
+        return;
+      }
+      state.testSession = {
+        id,
+        title,
+        mode,
+        questions,
+        durationSeconds,
+        remainingSeconds: durationSeconds,
+        negativeMarking,
+        currentIndex: 0,
+        answers: {}, // { qId: optionKey }
+        startedAt: Date.now()
+      };
+      state.screen = "test";
+      render();
+
+      state.timerInterval = setInterval(() => {
+        if (!state.testSession) return stopTimer();
+        state.testSession.remainingSeconds -= 1;
+        const timerEl = document.getElementById("live-timer");
+        if (timerEl) {
+          timerEl.textContent = formatTime(state.testSession.remainingSeconds);
+          if (state.testSession.remainingSeconds <= 60) {
+            timerEl.classList.add("timer-warning");
+          }
+        }
+        if (state.testSession.remainingSeconds <= 0) {
+          stopTimer();
+          showToast("वेळ संपली! टेस्ट ऑटो-सबमिट झाली आहे.");
+          submitTest(true);
+        }
+      }, 1000);
+    }
+
+    function startMixTest() {
+      const allIds = Object.keys(ALL_QUESTIONS);
+      // Shuffle and pick up to 12 questions across subjects
+      const shuffled = [...allIds].sort(() => Math.random() - 0.5).slice(0, 12);
+      startTest({
+        id: "mix-test-" + Date.now(),
+        title: "मिक्स टेस्ट (सर्व विषय)",
+        questionIds: shuffled,
+        durationSeconds: 360,
+        negativeMarking: 0,
+        mode: "mix_test"
+      });
+    }
+
+    function submitTest(auto = false) {
+      if (!state.testSession) return;
+      stopTimer();
+      const ts = state.testSession;
+      let correct = 0;
+      let wrong = 0;
+      let unanswered = 0;
+
+      ts.questions.forEach((q) => {
+        const picked = ts.answers[q.id];
+        if (!picked) {
+          unanswered++;
+        } else if (picked === q.correct_option) {
+          correct++;
+        } else {
+          wrong++;
+        }
+      });
+
+      const positiveMarks = correct * 1;
+      const negativeDeduction = wrong * ts.negativeMarking;
+      const finalScore = Math.max(0, +(positiveMarks - negativeDeduction).toFixed(2));
+      const totalMarks = ts.questions.length;
+      const timeTaken = Math.max(1, ts.durationSeconds - Math.max(0, ts.remainingSeconds));
+      const accuracy = (correct + wrong) > 0 ? Math.round((correct / (correct + wrong)) * 100) : 0;
+
+      const result = {
+        id: ts.id,
+        title: ts.title,
+        mode: ts.mode,
+        date: new Date().toLocaleDateString("mr-IN", { day: "2-digit", month: "short", year: "numeric" }),
+        timestamp: Date.now(),
+        correct,
+        wrong,
+        unanswered,
+        totalQuestions: ts.questions.length,
+        totalMarks,
+        finalScore,
+        negativeMarking: ts.negativeMarking,
+        negativeDeduction: +negativeDeduction.toFixed(2),
+        accuracy,
+        timeTaken,
+        autoSubmitted: auto,
+        questions: ts.questions,
+        answers: { ...ts.answers }
+      };
+
+      state.lastResult = result;
+      saveHistory({
+        id: result.id,
+        title: result.title,
+        date: result.date,
+        correct: result.correct,
+        wrong: result.wrong,
+        unanswered: result.unanswered,
+        finalScore: result.finalScore,
+        totalMarks: result.totalMarks,
+        accuracy: result.accuracy,
+        timeTaken: result.timeTaken
+      });
+      state.screen = "result";
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function logout() {
+      showModal("लॉगआउट करायचे का?", "तुमचा सेव्ह केलेला सराव आणि प्रगती सुरक्षित राहील.", [
+        { label: "रद्द करा", className: "px-4 py-2 rounded-xl text-sm font-semibold bg-slate-700 text-slate-200" },
+        {
+          label: "लॉगआउट",
+          className: "px-4 py-2 rounded-xl text-sm font-semibold bg-red-600 text-white",
+          onClick: () => {
+            localStorage.removeItem(STORE_KEYS.USER);
+            state.userPhone = null;
+            state.loginStep = "phone";
+            state.pendingPhone = "";
+            navigate("login");
+          }
+        }
+      ]);
+    }
+
+    // Screen Renderers
+    function renderLogin() {
+      return `
+        <div class="flex-1 flex flex-col justify-center px-6 py-10 fade-in">
+          <div class="text-center mb-8">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-[#13294B] border border-pink-500/30 flex items-center justify-center shadow-lg text-3xl">
+              🚔
+            </div>
+            <h1 class="text-3xl font-extrabold tracking-wide text-white">UPCOMING COPS</h1>
+            <p class="text-sm text-slate-300 mt-1">Police Bharti • MPSC PSI Preparation</p>
+          </div>
+
+          <div class="navy-card rounded-2xl p-6 shadow-xl">
+            ${
+              state.loginStep === "phone"
+                ? `
+                <h2 class="text-xl font-bold text-white mb-1">मोबाईल नंबरने लॉगिन करा</h2>
+                <p class="text-xs text-slate-300 mb-5">सराव, नोट्स व प्रगती सेव्ह ठेवण्यासाठी तुमचा १०-अंकी नंबर टाका.</p>
+
+                <label class="block text-xs font-semibold text-slate-300 mb-2">मोबाईल नंबर</label>
+                <div class="flex items-center rounded-xl bg-[#0B1D3A] border border-slate-600 focus-within:border-[#F43F7E] overflow-hidden mb-4">
+                  <span class="px-3.5 py-3.5 text-sm font-bold text-slate-200 bg-slate-800/70 border-r border-slate-600">+91</span>
+                  <input id="phone-input" type="tel" maxlength="10" inputmode="numeric" placeholder="98XXXXXXXX"
+                    value="${state.pendingPhone}"
+                    class="w-full px-3.5 py-3.5 bg-transparent text-white text-base font-semibold tracking-wider outline-none placeholder-slate-500" />
+                </div>
+
+                <button id="send-otp-btn" class="pink-btn w-full py-3.5 rounded-xl text-white font-bold text-base">
+                  OTP पाठवा
+                </button>
+                `
+                : `
+                <div class="flex items-center justify-between mb-1">
+                  <h2 class="text-xl font-bold text-white">OTP पडताळणी</h2>
+                  <button id="change-phone-btn" class="text-xs font-semibold text-pink-400 hover:underline">नंबर बदला</button>
+                </div>
+                <p class="text-xs text-slate-300 mb-4">+91 ${state.pendingPhone} या नंबरवर ६-अंकी OTP पाठवला आहे.</p>
+
+                <label class="block text-xs font-semibold text-slate-300 mb-2">६-अंकी OTP</label>
+                <input id="otp-input" type="tel" maxlength="6" inputmode="numeric" placeholder="• • • • • •"
+                  class="w-full px-4 py-3.5 rounded-xl bg-[#0B1D3A] border border-slate-600 focus:border-[#F43F7E] text-center text-white text-xl font-bold tracking-[0.5em] outline-none placeholder-slate-600 mb-4" />
+
+                <button id="verify-otp-btn" class="pink-btn w-full py-3.5 rounded-xl text-white font-bold text-base">
+                  पडताळणी करा व सुरू करा
+                </button>
+                `
+            }
+
+            <div class="mt-5 p-3 rounded-xl bg-[#0B1D3A]/90 border border-slate-700/80 text-xs text-slate-300 leading-relaxed">
+              <strong class="text-pink-400">टीप (Demo):</strong> टेस्टिंगसाठी कोणताही १०-अंकी नंबर आणि OTP: <strong class="text-white">123456</strong> वापरा.
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAppHeader(showBack = false, backAction = null, titleOverride = null) {
+      return `
+        <header class="sticky top-0 z-20 bg-[#0D2347]/95 backdrop-blur-md border-b border-slate-700/50 px-4 py-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              ${
+                showBack
+                  ? `<button id="header-back-btn" class="w-9 h-9 rounded-xl bg-slate-800/80 border border-slate-600/60 flex items-center justify-center text-slate-200 shrink-0">←</button>`
+                  : `<div class="w-9 h-9 rounded-xl bg-[#13294B] border border-pink-500/30 flex items-center justify-center text-lg shrink-0">🚔</div>`
+              }
+              <div class="min-w-0">
+                <h1 class="text-base font-extrabold tracking-wide text-white truncate">${titleOverride || "UPCOMING COPS"}</h1>
+                <p class="text-[11px] text-slate-300 truncate">${APP_DATA.subtitle}</p>
+              </div>
+            </div>
+            <button id="logout-btn" class="px-2.5 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700 text-[11px] font-semibold text-slate-300 hover:text-white shrink-0">
+              लॉगआउट
+            </button>
+          </div>
+        </header>
+      `;
+    }
+
+    function renderHome() {
+      const stats = getOverallStats();
+      return `
+        ${renderAppHeader()}
+        <div class="px-4 py-4 pb-24 space-y-5 fade-in">
+          <!-- Hero Card -->
+          <div class="navy-card rounded-2xl p-5">
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <div>
+                <h2 class="text-xl font-extrabold text-white">अभ्यास सुरू करा</h2>
+                <p class="text-sm text-slate-300 mt-0.5">विषयानुसार सराव आणि छोटी टेस्ट.</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[11px] font-semibold text-emerald-300 shrink-0">
+                +91 ${state.userPhone}
+              </span>
+            </div>
+            <div class="grid grid-cols-2 gap-3 mt-3 pt-3 border-t border-slate-700/60">
+              <div class="bg-[#0B1D3A] rounded-xl p-3">
+                <div class="text-[11px] text-slate-400">एकूण सोडवलेले प्रश्न</div>
+                <div class="text-lg font-extrabold text-white mt-0.5">${stats.totalSolved}</div>
+              </div>
+              <div class="bg-[#0B1D3A] rounded-xl p-3">
+                <div class="text-[11px] text-slate-400">अचूकता (Accuracy)</div>
+                <div class="text-lg font-extrabold text-pink-400 mt-0.5">${stats.accuracy}%</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subject Buttons Grid -->
+          <div>
+            <div class="grid grid-cols-2 gap-3">
+              ${APP_DATA.subjects
+                .map(
+                  (sub) => `
+                  <button data-subject="${sub.id}" class="subject-btn pink-btn rounded-2xl py-4 px-3 text-white font-bold text-base flex items-center justify-center gap-2">
+                    <span>${sub.title}</span>
+                  </button>
+                `
+                )
+                .join("")}
+              <button id="mix-test-btn" class="blue-btn rounded-2xl py-4 px-3 text-white font-bold text-base flex items-center justify-center gap-2">
+                <span>मिक्स टेस्ट</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Full Test Papers Preview -->
+          <div>
+            <div class="flex items-center justify-between mb-2.5">
+              <h3 class="text-base font-bold text-white">सराव पेपर (Full Test Papers)</h3>
+              <button id="view-all-papers-btn" class="text-xs font-semibold text-pink-400">सर्व पहा →</button>
+            </div>
+            <div class="space-y-3">
+              ${APP_DATA.test_papers
+                .map(
+                  (p) => `
+                  <div class="navy-card rounded-2xl p-4 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-2 mb-1">
+                        <span class="px-2 py-0.5 rounded-md bg-pink-500/20 text-pink-300 text-[10px] font-bold">${p.badge}</span>
+                        <span class="text-[11px] text-slate-400">${p.question_ids.length} प्रश्न • ${Math.round(p.duration_seconds / 60)} मि.</span>
+                      </div>
+                      <div class="text-sm font-bold text-white truncate">${p.title}</div>
+                      <div class="text-[11px] text-slate-300 mt-0.5">${p.subtitle}</div>
+                    </div>
+                    <button data-paper="${p.id}" class="start-paper-btn pink-btn px-3.5 py-2 rounded-xl text-xs font-bold text-white shrink-0">
+                      सुरू करा
+                    </button>
+                  </div>
+                `
+                )
+                .join("")}
+            </div>
+          </div>
+
+          <!-- Tip Box -->
+          <div class="navy-card rounded-2xl p-4 text-xs text-slate-300 leading-relaxed">
+            <strong class="text-white">टीप:</strong> प्रत्येक विषयात <strong>नोट्स</strong>, <strong>प्रश्नसंच</strong> (पर्यायनिहाय स्पष्टीकरण) आणि <strong>टॉपिक टेस्ट</strong> उपलब्ध आहेत.
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPapers() {
+      return `
+        ${renderAppHeader(false, null, "सराव पेपर")}
+        <div class="px-4 py-4 pb-24 space-y-3 fade-in">
+          <p class="text-xs text-slate-300 mb-2">वेळेच्या मर्यादेसह पूर्ण परीक्षा पॅटर्न सराव पेपर सोडवा.</p>
+          ${APP_DATA.test_papers
+            .map(
+              (p) => `
+              <div class="navy-card rounded-2xl p-4 space-y-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <span class="inline-block px-2 py-0.5 rounded-md bg-pink-500/20 text-pink-300 text-[10px] font-bold mb-1.5">${p.badge}</span>
+                    <h3 class="text-base font-bold text-white">${p.title}</h3>
+                    <p class="text-xs text-slate-300 mt-0.5">${p.subtitle}</p>
+                  </div>
+                </div>
+                <div class="grid grid-cols-3 gap-2 text-center bg-[#0B1D3A] rounded-xl p-2.5 text-xs">
+                  <div>
+                    <div class="text-slate-400 text-[10px]">प्रश्न</div>
+                    <div class="font-bold text-white">${p.question_ids.length}</div>
+                  </div>
+                  <div>
+                    <div class="text-slate-400 text-[10px]">वेळ</div>
+                    <div class="font-bold text-white">${Math.round(p.duration_seconds / 60)} मि.</div>
+                  </div>
+                  <div>
+                    <div class="text-slate-400 text-[10px]">निगेटिव्ह</div>
+                    <div class="font-bold ${p.negative_marking > 0 ? "text-red-400" : "text-emerald-400"}">
+                      ${p.negative_marking > 0 ? "-" + p.negative_marking : "नाही"}
+                    </div>
+                  </div>
+                </div>
+                <button data-paper="${p.id}" class="start-paper-btn pink-btn w-full py-3 rounded-xl text-sm font-bold text-white">
+                  पेपर सुरू करा
+                </button>
+              </div>
+            `
+            )
+            .join("")}
+        </div>
+      `;
+    }
+
+    function renderProgress() {
+      const stats = getOverallStats();
+      const history = getHistory();
+      return `
+        ${renderAppHeader(false, null, "प्रगती डॅशबोर्ड")}
+        <div class="px-4 py-4 pb-24 space-y-4 fade-in">
+          <div class="grid grid-cols-2 gap-3">
+            <div class="navy-card rounded-2xl p-4">
+              <div class="text-xs text-slate-400">एकूण टेस्ट</div>
+              <div class="text-2xl font-extrabold text-white mt-1">${stats.attempts}</div>
+            </div>
+            <div class="navy-card rounded-2xl p-4">
+              <div class="text-xs text-slate-400">सरासरी अचूकता</div>
+              <div class="text-2xl font-extrabold text-pink-400 mt-1">${stats.accuracy}%</div>
+            </div>
+          </div>
+
+          <div class="navy-card rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-bold text-white">मागील टेस्टचा इतिहास</h3>
+              ${history.length > 0 ? `<button id="clear-history-btn" class="text-[11px] text-red-400 font-semibold">साफ करा</button>` : ""}
+            </div>
+            ${
+              history.length === 0
+                ? `<div class="text-center py-6 text-xs text-slate-400">अजून एकही टेस्ट सोडवलेली नाही. सराव सुरू करा!</div>`
+                : `<div class="space-y-2.5">
+                    ${history
+                      .map(
+                        (h) => `
+                        <div class="bg-[#0B1D3A] rounded-xl p-3 flex items-center justify-between gap-2">
+                          <div class="min-w-0">
+                            <div class="text-xs font-bold text-white truncate">${h.title}</div>
+                            <div class="text-[10px] text-slate-400 mt-0.5">${h.date} • वेळ: ${formatTime(h.timeTaken)}</div>
+                          </div>
+                          <div class="text-right shrink-0">
+                            <div class="text-sm font-extrabold text-pink-400">${h.finalScore}/${h.totalMarks}</div>
+                            <div class="text-[10px] text-emerald-400">${h.accuracy}% अचूकता</div>
+                          </div>
+                        </div>
+                      `
+                      )
+                      .join("")}
+                  </div>`
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSubject() {
+      const sub = APP_DATA.subjects.find((s) => s.id === state.selectedSubjectId);
+      if (!sub) return renderHome();
+      const topic = sub.topics.find((t) => t.id === state.selectedTopicId) || sub.topics[0];
+
+      return `
+        ${renderAppHeader(true, null, sub.title)}
+        <div class="px-4 py-4 pb-10 space-y-4 fade-in">
+          <!-- Topic Pills -->
+          <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+            ${sub.topics
+              .map(
+                (t) => `
+                <button data-topic="${t.id}" class="topic-pill whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold border transition ${
+                  t.id === topic.id
+                    ? "bg-pink-500/20 border-[#F43F7E] text-white"
+                    : "bg-[#13294B] border-slate-700 text-slate-300"
+                }">
+                  ${t.title}
+                </button>
+              `
+              )
+              .join("")}
+          </div>
+
+          <!-- 3 Tabs -->
+          <div class="grid grid-cols-3 gap-1.5 bg-[#13294B] p-1.5 rounded-2xl border border-slate-700/60">
+            ${[
+              { id: "notes", label: "नोट्स" },
+              { id: "practice", label: "प्रश्नसंच" },
+              { id: "test", label: "टॉपिक टेस्ट" }
+            ]
+              .map(
+                (tab) => `
+                <button data-tab="${tab.id}" class="topic-tab-btn py-2.5 rounded-xl text-xs font-bold transition ${
+                  state.selectedTopicTab === tab.id ? "pink-btn text-white" : "text-slate-300 hover:text-white"
+                }">
+                  ${tab.label}
+                </button>
+              `
+              )
+              .join("")}
+          </div>
+
+          <!-- Tab Content -->
+          ${
+            state.selectedTopicTab === "notes"
+              ? `
+              <div class="navy-card rounded-2xl p-5 space-y-3">
+                <h3 class="text-base font-extrabold text-white">${topic.notes.title}</h3>
+                <ul class="space-y-2.5">
+                  ${topic.notes.key_points
+                    .map(
+                      (pt) => `
+                      <li class="flex items-start gap-2.5 text-sm text-slate-200 leading-relaxed bg-[#0B1D3A] p-3 rounded-xl">
+                        <span class="text-pink-400 font-bold mt-0.5">•</span>
+                        <span>${pt}</span>
+                      </li>
+                    `
+                    )
+                    .join("")}
+                </ul>
+                <button data-tab="practice" class="topic-tab-btn blue-btn w-full py-3 rounded-xl text-sm font-bold text-white mt-2">
+                  यावरील प्रश्नसंच सोडवा →
+                </button>
+              </div>
+              `
+              : state.selectedTopicTab === "practice"
+              ? `
+              <div class="space-y-4">
+                ${topic.questions
+                  .map((q, idx) => {
+                    const picked = state.practiceAnswers[q.id];
+                    const answered = !!picked;
+                    return `
+                      <div class="navy-card rounded-2xl p-4 space-y-3">
+                        <div class="flex items-center justify-between text-[11px]">
+                          <span class="px-2 py-0.5 rounded bg-slate-700 text-slate-200 font-semibold">प्रश्न ${idx + 1}</span>
+                          <span class="text-slate-400">${q.exam_tags.join(" • ")}</span>
+                        </div>
+                        <p class="text-sm font-bold text-white leading-relaxed">${q.question}</p>
+                        <div class="space-y-2">
+                          ${q.options
+                            .map((opt) => {
+                              let cls = "bg-[#0B1D3A] border-slate-700 text-slate-200";
+                              if (answered) {
+                                if (opt.key === q.correct_option) {
+                                  cls = "bg-emerald-500/20 border-emerald-500 text-emerald-200";
+                                } else if (opt.key === picked && opt.key !== q.correct_option) {
+                                  cls = "bg-red-500/20 border-red-500 text-red-200";
+                                }
+                              }
+                              return `
+                                <button data-qid="${q.id}" data-opt="${opt.key}" class="practice-opt-btn w-full text-left px-3.5 py-3 rounded-xl border text-sm font-medium flex items-center gap-3 transition ${cls}">
+                                  <span class="w-6 h-6 rounded-lg bg-slate-800/80 flex items-center justify-center text-xs font-bold shrink-0">${opt.key}</span>
+                                  <span>${opt.text}</span>
+                                </button>
+                              `;
+                            })
+                            .join("")}
+                        </div>
+
+                        ${
+                          answered
+                            ? `
+                            <div class="mt-3 p-3.5 rounded-xl bg-[#0B1D3A] border border-slate-600/80 space-y-2 text-xs leading-relaxed fade-in">
+                              <div class="font-bold ${picked === q.correct_option ? "text-emerald-400" : "text-red-400"}">
+                                ${picked === q.correct_option ? "✅ बरोबर उत्तर!" : "❌ चूक उत्तर! योग्य उत्तर: " + q.correct_option}
+                              </div>
+                              <p class="text-slate-200">${q.explanation.summary}</p>
+                              <div class="pt-2 border-t border-slate-700/70 space-y-1 text-slate-300">
+                                ${["A", "B", "C", "D"]
+                                  .map(
+                                    (k) => `<div><strong class="text-white">${k}:</strong> ${q.explanation.option_wise[k] || ""}</div>`
+                                  )
+                                  .join("")}
+                              </div>
+                            </div>
+                            `
+                            : ""
+                        }
+                      </div>
+                    `;
+                  })
+                  .join("")}
+              </div>
+              `
+              : `
+              <div class="navy-card rounded-2xl p-6 text-center space-y-4">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-pink-500/20 border border-pink-500/40 flex items-center justify-center text-2xl">⏱️</div>
+                <div>
+                  <h3 class="text-lg font-extrabold text-white">${topic.title} — टॉपिक टेस्ट</h3>
+                  <p class="text-xs text-slate-300 mt-1">वेळेत सर्व प्रश्न सोडवून तुमचा स्कोअर व पर्यायनिहाय स्पष्टीकरण पहा.</p>
+                </div>
+                <div class="grid grid-cols-2 gap-3 bg-[#0B1D3A] rounded-xl p-3 text-xs">
+                  <div>
+                    <div class="text-slate-400">एकूण प्रश्न</div>
+                    <div class="text-base font-bold text-white">${topic.questions.length}</div>
+                  </div>
+                  <div>
+                    <div class="text-slate-400">वेळ</div>
+                    <div class="text-base font-bold text-white">${Math.round(topic.test_duration_seconds / 60)} मिनिटे</div>
+                  </div>
+                </div>
+                <button id="start-topic-test-btn" class="pink-btn w-full py-3.5 rounded-xl text-sm font-bold text-white">
+                  टॉपिक टेस्ट सुरू करा
+                </button>
+              </div>
+              `
+          }
+        </div>
+      `;
+    }
+
+    function renderTestPlayer() {
+      const ts = state.testSession;
+      if (!ts) return renderHome();
+      const q = ts.questions[ts.currentIndex];
+      const picked = ts.answers[q.id];
+      const isWarning = ts.remainingSeconds <= 60;
+
+      return `
+        <header class="sticky top-0 z-20 bg-[#0D2347] border-b border-slate-700/70 px-4 py-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <h2 class="text-sm font-bold text-white truncate">${ts.title}</h2>
+              <p class="text-[11px] text-slate-300">प्रश्न ${ts.currentIndex + 1} / ${ts.questions.length}</p>
+            </div>
+            <div id="live-timer" class="px-3 py-1.5 rounded-xl bg-[#0B1D3A] border border-slate-600 text-sm font-extrabold text-white shrink-0 ${isWarning ? "timer-warning" : ""}">
+              ${formatTime(ts.remainingSeconds)}
+            </div>
+          </div>
+        </header>
+
+        <div class="flex-1 flex flex-col px-4 py-4 space-y-4">
+          <!-- Question Palette -->
+          <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+            ${ts.questions
+              .map((item, i) => {
+                const isCur = i === ts.currentIndex;
+                const isAns = !!ts.answers[item.id];
+                let cls = "bg-[#13294B] border-slate-700 text-slate-300";
+                if (isCur) cls = "bg-pink-500 border-pink-400 text-white";
+                else if (isAns) cls = "bg-emerald-500/20 border-emerald-500 text-emerald-300";
+                return `<button data-jump="${i}" class="palette-btn w-9 h-9 rounded-xl border text-xs font-bold shrink-0 ${cls}">${i + 1}</button>`;
+              })
+              .join("")}
+          </div>
+
+          <!-- Question Card -->
+          <div class="navy-card rounded-2xl p-5 space-y-4 fade-in">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="px-2 py-0.5 rounded bg-slate-700 text-slate-200 font-semibold">${q.subject_title}</span>
+              ${ts.negativeMarking > 0 ? `<span class="text-red-400 font-semibold">निगेटिव्ह: -${ts.negativeMarking}</span>` : `<span class="text-emerald-400 font-semibold">निगेटिव्ह नाही</span>`}
+            </div>
+            <p class="text-base font-bold text-white leading-relaxed">${q.question}</p>
+            <div class="space-y-2.5">
+              ${q.options
+                .map((opt) => {
+                  const sel = picked === opt.key;
+                  return `
+                    <button data-opt="${opt.key}" class="test-opt-btn w-full text-left px-4 py-3.5 rounded-xl border text-sm font-medium flex items-center gap-3 transition ${
+                      sel
+                        ? "bg-pink-500/20 border-[#F43F7E] text-white"
+                        : "bg-[#0B1D3A] border-slate-700 text-slate-200 hover:border-slate-500"
+                    }">
+                      <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${
+                        sel ? "bg-[#F43F7E] text-white" : "bg-slate-800 text-slate-300"
+                      }">${opt.key}</span>
+                      <span>${opt.text}</span>
+                    </button>
+                  `;
+                })
+                .join("")}
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <div class="grid grid-cols-3 gap-2 pt-2">
+            <button id="prev-q-btn" class="blue-btn py-3 rounded-xl text-xs font-bold text-white ${ts.currentIndex === 0 ? "opacity-40" : ""}">← मागील</button>
+            <button id="clear-q-btn" class="bg-slate-800 border border-slate-600 py-3 rounded-xl text-xs font-bold text-slate-200">क्लिअर</button>
+            <button id="next-q-btn" class="blue-btn py-3 rounded-xl text-xs font-bold text-white ${ts.currentIndex === ts.questions.length - 1 ? "opacity-40" : ""}">पुढील →</button>
+          </div>
+
+          <button id="submit-test-btn" class="pink-btn w-full py-3.5 rounded-xl text-sm font-bold text-white">
+            टेस्ट सबमिट करा
+          </button>
+        </div>
+      `;
+    }
+
+    function renderResult() {
+      const r = state.lastResult;
+      if (!r) return renderHome();
+      return `
+        ${renderAppHeader(false, null, "निकाल व स्पष्टीकरण")}
+        <div class="px-4 py-4 pb-10 space-y-4 fade-in">
+          <!-- Score Summary -->
+          <div class="navy-card rounded-2xl p-5 text-center space-y-3">
+            <div class="text-xs text-slate-300 font-semibold">${r.title}</div>
+            <div class="text-4xl font-extrabold text-pink-400">${r.finalScore} <span class="text-lg text-slate-300">/ ${r.totalMarks}</span></div>
+            <div class="grid grid-cols-4 gap-2 pt-2">
+              <div class="bg-[#0B1D3A] rounded-xl p-2">
+                <div class="text-[10px] text-slate-400">बरोबर</div>
+                <div class="text-sm font-bold text-emerald-400">${r.correct}</div>
+              </div>
+              <div class="bg-[#0B1D3A] rounded-xl p-2">
+                <div class="text-[10px] text-slate-400">चूक</div>
+                <div class="text-sm font-bold text-red-400">${r.wrong}</div>
+              </div>
+              <div class="bg-[#0B1D3A] rounded-xl p-2">
+                <div class="text-[10px] text-slate-400">सोडलेले</div>
+                <div class="text-sm font-bold text-slate-300">${r.unanswered}</div>
+              </div>
+              <div class="bg-[#0B1D3A] rounded-xl p-2">
+                <div class="text-[10px] text-slate-400">अचूकता</div>
+                <div class="text-sm font-bold text-white">${r.accuracy}%</div>
+              </div>
+            </div>
+            <div class="flex items-center justify-center gap-4 text-[11px] text-slate-300 pt-1">
+              <span>वेळ: <strong class="text-white">${formatTime(r.timeTaken)}</strong></span>
+              ${r.negativeMarking > 0 ? `<span>निगेटिव्ह वजावट: <strong class="text-red-400">-${r.negativeDeduction}</strong></span>` : ""}
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 pt-2">
+              <button id="retake-test-btn" class="blue-btn py-3 rounded-xl text-xs font-bold text-white">पुन्हा सोडवा</button>
+              <button id="back-home-btn" class="pink-btn py-3 rounded-xl text-xs font-bold text-white">होमवर जा</button>
+            </div>
+          </div>
+
+          <!-- Detailed Question Review -->
+          <h3 class="text-sm font-bold text-white pt-1">पर्यायनिहाय स्पष्टीकरण</h3>
+          <div class="space-y-3">
+            ${r.questions
+              .map((q, idx) => {
+                const picked = r.answers[q.id];
+                const isCorrect = picked === q.correct_option;
+                const statusBadge = !picked
+                  ? `<span class="text-slate-400 font-bold">सोडलेला</span>`
+                  : isCorrect
+                  ? `<span class="text-emerald-400 font-bold">✅ बरोबर</span>`
+                  : `<span class="text-red-400 font-bold">❌ चूक (तुमचे: ${picked})</span>`;
+                return `
+                  <div class="navy-card rounded-2xl p-4 space-y-2.5 text-xs">
+                    <div class="flex items-center justify-between">
+                      <span class="font-bold text-slate-300">प्रश्न ${idx + 1}</span>
+                      ${statusBadge}
+                    </div>
+                    <p class="text-sm font-bold text-white leading-relaxed">${q.question}</p>
+                    <p class="text-emerald-300 font-semibold">योग्य उत्तर: ${q.correct_option}) ${q.options.find((o) => o.key === q.correct_option)?.text || ""}</p>
+                    <div class="p-3 rounded-xl bg-[#0B1D3A] space-y-1.5 text-slate-200 leading-relaxed">
+                      <p>${q.explanation.summary}</p>
+                      <div class="pt-1.5 border-t border-slate-700/70 space-y-1 text-slate-300">
+                        ${["A", "B", "C", "D"]
+                          .map((k) => `<div><strong class="text-white">${k}:</strong> ${q.explanation.option_wise[k] || ""}</div>`)
+                          .join("")}
+                      </div>
+                    </div>
+                  </div>
+                `;
+              })
+              .join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    // Main Render Loop
+    function render() {
+      const root = document.getElementById("screen-root");
+      if (!state.userPhone) {
+        state.screen = "login";
+      }
+
+      switch (state.screen) {
+        case "login":
+          root.innerHTML = renderLogin();
+          break;
+        case "home":
+          root.innerHTML = renderHome();
+          break;
+        case "papers":
+          root.innerHTML = renderPapers();
+          break;
+        case "progress":
+          root.innerHTML = renderProgress();
+          break;
+        case "subject":
+          root.innerHTML = renderSubject();
+          break;
+        case "test":
+          root.innerHTML = renderTestPlayer();
+          break;
+        case "result":
+          root.innerHTML = renderResult();
+          break;
+        default:
+          root.innerHTML = renderHome();
+      }
+
+      updateBottomNav();
+      bindEvents();
+    }
+
+    // Event Bindings
+    function bindEvents() {
+      // Bottom Nav
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.onclick = () => navigate(btn.dataset.nav);
+      });
+
+      // Logout
+      const logoutBtn = document.getElementById("logout-btn");
+      if (logoutBtn) logoutBtn.onclick = logout;
+
+      // Header Back
+      const backBtn = document.getElementById("header-back-btn");
+      if (backBtn) backBtn.onclick = () => navigate("home");
+
+      // Login Events
+      const sendOtpBtn = document.getElementById("send-otp-btn");
+      if (sendOtpBtn) {
+        sendOtpBtn.onclick = () => {
+          const val = (document.getElementById("phone-input").value || "").replace(/\D/g, "");
+          if (val.length !== 10) {
+            showToast("कृपया वैध १०-अंकी मोबाईल नंबर टाका.");
+            return;
+          }
+          state.pendingPhone = val;
+          state.loginStep = "otp";
+          showToast("Demo OTP: 123456");
+          render();
+        };
+      }
+
+      const changePhoneBtn = document.getElementById("change-phone-btn");
+      if (changePhoneBtn) {
+        changePhoneBtn.onclick = () => {
+          state.loginStep = "phone";
+          render();
+        };
+      }
+
+      const verifyOtpBtn = document.getElementById("verify-otp-btn");
+      if (verifyOtpBtn) {
+        verifyOtpBtn.onclick = () => {
+          const otp = (document.getElementById("otp-input").value || "").trim();
+          if (otp !== "123456") {
+            showToast("चुकीचा OTP! टेस्टिंगसाठी 123456 वापरा.");
+            return;
+          }
+          state.userPhone = state.pendingPhone;
+          localStorage.setItem(STORE_KEYS.USER, state.userPhone);
+          showToast("लॉगिन यशस्वी! अभ्यासाला सुरुवात करा.");
+          navigate("home");
+        };
+      }
+
+      // Subject Buttons
+      document.querySelectorAll(".subject-btn").forEach((btn) => {
+        btn.onclick = () => navigate("subject", { subjectId: btn.dataset.subject });
+      });
+
+      // Mix Test
+      const mixBtn = document.getElementById("mix-test-btn");
+      if (mixBtn) mixBtn.onclick = startMixTest;
+
+      // View All Papers
+      const viewAllPapersBtn = document.getElementById("view-all-papers-btn");
+      if (viewAllPapersBtn) viewAllPapersBtn.onclick = () => navigate("papers");
+
+      // Start Paper
+      document.querySelectorAll(".start-paper-btn").forEach((btn) => {
+        btn.onclick = () => {
+          const p = APP_DATA.test_papers.find((x) => x.id === btn.dataset.paper);
+          if (p) {
+            startTest({
+              id: p.id,
+              title: p.title,
+              questionIds: p.question_ids,
+              durationSeconds: p.duration_seconds,
+              negativeMarking: p.negative_marking,
+              mode: "test_paper"
+            });
+          }
+        };
+      });
+
+      // Clear History
+      const clearHistBtn = document.getElementById("clear-history-btn");
+      if (clearHistBtn) {
+        clearHistBtn.onclick = () => {
+          showModal("इतिहास साफ करायचा का?", "सर्व जुन्या टेस्टचे रेकॉर्ड्स डिलीट होतील.", [
+            { label: "रद्द करा", className: "px-4 py-2 rounded-xl text-sm font-semibold bg-slate-700 text-slate-200" },
+            {
+              label: "साफ करा",
+              className: "px-4 py-2 rounded-xl text-sm font-semibold bg-red-600 text-white",
+              onClick: () => {
+                localStorage.removeItem(STORE_KEYS.HISTORY);
+                localStorage.removeItem(STORE_KEYS.PRACTICE);
+                render();
+              }
+            }
+          ]);
+        };
+      }
+
+      // Subject Topic Pills
+      document.querySelectorAll(".topic-pill").forEach((btn) => {
+        btn.onclick = () => {
+          state.selectedTopicId = btn.dataset.topic;
+          render();
+        };
+      });
+
+      // Subject Tabs
+      document.querySelectorAll(".topic-tab-btn").forEach((btn) => {
+        btn.onclick = () => {
+          state.selectedTopicTab = btn.dataset.tab;
+          render();
+        };
+      });
+
+      // Practice Options
+      document.querySelectorAll(".practice-opt-btn").forEach((btn) => {
+        btn.onclick = () => {
+          const qid = btn.dataset.qid;
+          const opt = btn.dataset.opt;
+          state.practiceAnswers[qid] = opt;
+          const q = ALL_QUESTIONS[qid];
+          if (q) recordPracticeAnswer(qid, opt === q.correct_option);
+          render();
+        };
+      });
+
+      // Start Topic Test
+      const startTopicTestBtn = document.getElementById("start-topic-test-btn");
+      if (startTopicTestBtn) {
+        startTopicTestBtn.onclick = () => {
+          const sub = APP_DATA.subjects.find((s) => s.id === state.selectedSubjectId);
+          const topic = sub?.topics.find((t) => t.id === state.selectedTopicId);
+          if (topic) {
+            startTest({
+              id: topic.id,
+              title: `${topic.title} — टॉपिक टेस्ट`,
+              questionIds: topic.questions.map((q) => q.id),
+              durationSeconds: topic.test_duration_seconds,
+              negativeMarking: 0,
+              mode: "topic_test"
+            });
+          }
+        };
+      }
+
+      // Test Player Events
+      document.querySelectorAll(".palette-btn").forEach((btn) => {
+        btn.onclick = () => {
+          state.testSession.currentIndex = Number(btn.dataset.jump);
+          render();
+        };
+      });
+
+      document.querySelectorAll(".test-opt-btn").forEach((btn) => {
+        btn.onclick = () => {
+          const q = state.testSession.questions[state.testSession.currentIndex];
+          state.testSession.answers[q.id] = btn.dataset.opt;
+          render();
+        };
+      });
+
+      const prevBtn = document.getElementById("prev-q-btn");
+      if (prevBtn) {
+        prevBtn.onclick = () => {
+          if (state.testSession.currentIndex > 0) {
+            state.testSession.currentIndex--;
+            render();
+          }
+        };
+      }
+
+      const nextBtn = document.getElementById("next-q-btn");
+      if (nextBtn) {
+        nextBtn.onclick = () => {
+          if (state.testSession.currentIndex < state.testSession.questions.length - 1) {
+            state.testSession.currentIndex++;
+            render();
+          }
+        };
+      }
+
+      const clearQBtn = document.getElementById("clear-q-btn");
+      if (clearQBtn) {
+        clearQBtn.onclick = () => {
+          const q = state.testSession.questions[state.testSession.currentIndex];
+          delete state.testSession.answers[q.id];
+          render();
+        };
+      }
+
+      const submitBtn = document.getElementById("submit-test-btn");
+      if (submitBtn) {
+        submitBtn.onclick = () => {
+          const total = state.testSession.questions.length;
+          const ansCount = Object.keys(state.testSession.answers).length;
+          showModal(
+            "टेस्ट सबमिट करायची का?",
+            `तुम्ही ${total} पैकी ${ansCount} प्रश्न सोडवले आहेत. सबमिट केल्यावर निकाल दिसेल.`,
+            [
+              { label: "मागे जा", className: "px-4 py-2 rounded-xl text-sm font-semibold bg-slate-700 text-slate-200" },
+              {
+                label: "सबमिट करा",
+                className: "pink-btn px-4 py-2 rounded-xl text-sm font-semibold text-white",
+                onClick: () => submitTest(false)
+              }
+            ]
+          );
+        };
+      }
+
+      // Result Events
+      const retakeBtn = document.getElementById("retake-test-btn");
+      if (retakeBtn && state.lastResult) {
+        retakeBtn.onclick = () => {
+          startTest({
+            id: state.lastResult.id,
+            title: state.lastResult.title,
+            questionIds: state.lastResult.questions.map((q) => q.id),
+            durationSeconds: state.testSession ? state.testSession.durationSeconds : 300,
+            negativeMarking: state.lastResult.negativeMarking,
+            mode: state.lastResult.mode
+          });
+        };
+      }
+
+      const backHomeBtn = document.getElementById("back-home-btn");
+      if (backHomeBtn) backHomeBtn.onclick = () => navigate("home");
+    }
+
+    // Boot App
+    window.addEventListener("DOMContentLoaded", () => {
+      state.screen = state.userPhone ? "home" : "login";
+      render();
+    });
+  </script>
+</body>
+</html>
